@@ -6,10 +6,12 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const root = document.querySelector("#app");
 let dashboardData = null;
 let withdrawals = [];
+let agentPayouts = [];
 let currentPage = "overview";
 let currentFilter = "all";
 
 const money = n => new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:0}).format(Number(n||0));
+const moneyUsd = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",minimumFractionDigits:2,maximumFractionDigits:4}).format(Number(n||0));
 const esc = v => String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date = v => v ? new Date(v).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"}) : "—";
 const methodName = m => m === "binance_bep20" ? "USDT · BEP20" : "Nigerian bank transfer";
@@ -40,7 +42,8 @@ async function loadDashboard() {
 }
 function renderShell(){
   const admin=dashboardData.admin||{};
-  root.innerHTML=`<div class="shell"><div class="menu-backdrop" id="menu-backdrop"></div><aside class="sidebar" id="admin-sidebar"><div class="side-brand"><button class="drawer-close" id="drawer-close" aria-label="Close menu">×</button><div class="brand-mark">M</div>MRLEO DIGITAL</div><div class="nav-label">WORKSPACE</div><button class="nav-item active" data-page="overview">▦ &nbsp; Overview</button><button class="nav-item" data-page="customers">♙ &nbsp; Customers</button><button class="nav-item" data-page="withdrawals">↗ &nbsp; Withdrawals</button><div class="side-bottom"><div class="user-mini">${esc(admin.name||"Administrator")}<br>${esc(admin.email||"")}<br><span class="role-mini">${esc(admin.role||"subadmin")}</span></div><button class="logout" id="logout">↪ &nbsp; Sign out</button></div></aside><main class="main"><header class="topbar"><div class="topbar-left"><button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button><div><h1 id="page-title">Admin overview</h1><p id="page-subtitle">Operational summary for MRLEO DIGITAL</p></div></div><span class="admin-pill">● ${esc(admin.role==="owner"?"Owner access":"Admin access")}</span></header><div id="page-content"></div></main></div>`;
+  root.innerHTML=`<div class="shell"><div class="menu-backdrop" id="menu-backdrop"></div><aside class="sidebar" id="admin-sidebar"><div class="side-brand"><button class="drawer-close" id="drawer-close" aria-label="Close menu">×</button><div class="brand-mark">M</div>MRLEO DIGITAL</div><div class="nav-label">WORKSPACE</div><button class="nav-item active" data-page="overview">▦ &nbsp; Overview</button><button class="nav-item" data-page="customers">♙ &nbsp; Customers</button><button class="nav-item" data-page="withdrawals">↗ &nbsp; Withdrawals</button>
+  <button class="nav-item" data-page="agent-payouts">◎ &nbsp; Agent payouts</button><div class="side-bottom"><div class="user-mini">${esc(admin.name||"Administrator")}<br>${esc(admin.email||"")}<br><span class="role-mini">${esc(admin.role||"subadmin")}</span></div><button class="logout" id="logout">↪ &nbsp; Sign out</button></div></aside><main class="main"><header class="topbar"><div class="topbar-left"><button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button><div><h1 id="page-title">Admin overview</h1><p id="page-subtitle">Operational summary for MRLEO DIGITAL</p></div></div><span class="admin-pill">● ${esc(admin.role==="owner"?"Owner access":"Admin access")}</span></header><div id="page-content"></div></main></div>`;
   document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
   document.querySelector("#logout").addEventListener("click",async()=>{await supabase.auth.signOut();loginView();});
   const sidebar=document.querySelector("#admin-sidebar"),backdrop=document.querySelector("#menu-backdrop"),toggle=document.querySelector("#menu-toggle");
@@ -51,9 +54,9 @@ function renderShell(){
 function navigate(page){
   currentPage=page;
   document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  document.querySelector("#page-title").textContent=page==="withdrawals"?"Withdrawals":page==="customers"?"Customer management":"Admin overview";
-  document.querySelector("#page-subtitle").textContent=page==="withdrawals"?"Review customer payout requests":page==="customers"?"View customer profiles, wallet balances and account access":"Operational summary for MRLEO DIGITAL";
-  if(page==="withdrawals") loadWithdrawals(); else if(page==="customers") loadCustomers(); else renderOverview();
+  document.querySelector("#page-title").textContent=page==="withdrawals"?"Withdrawals":page==="agent-payouts"?"Agent payouts":page==="customers"?"Customer management":"Admin overview";
+  document.querySelector("#page-subtitle").textContent=page==="withdrawals"?"Review customer payout requests":page==="agent-payouts"?"Review agent USDT BEP20 payout requests":page==="customers"?"View customer profiles, wallet balances and account access":"Operational summary for MRLEO DIGITAL";
+  if(page==="withdrawals") loadWithdrawals(); else if(page==="agent-payouts") loadAgentPayouts(); else if(page==="customers") loadCustomers(); else renderOverview();
   document.querySelector("#admin-sidebar").classList.remove("open");document.querySelector("#menu-backdrop").classList.remove("show");
 }
 function renderOverview(){
@@ -118,6 +121,36 @@ function renderWithdrawals(){
   document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{currentFilter=b.dataset.filter;renderWithdrawals();}));
   document.querySelectorAll("[data-review]").forEach(b=>b.addEventListener("click",()=>reviewRequest(b.dataset.review,b.dataset.status)));
 }
+
+async function loadAgentPayouts(){
+  const panel=document.querySelector("#page-content");
+  panel.innerHTML='<div class="loading">Loading agent payout requests…</div>';
+  try{const data=await api("listAgentPayouts");agentPayouts=data.payouts||[];renderAgentPayouts();}
+  catch(e){panel.innerHTML=`<section class="panel"><p class="error">${esc(e.message)}</p><button class="secondary" id="retry-agent-payouts">Try again</button></section>`;document.querySelector("#retry-agent-payouts").addEventListener("click",loadAgentPayouts);}
+}
+function renderAgentPayouts(){
+  const filtered=currentFilter==="all"?agentPayouts:agentPayouts.filter(w=>w.status===currentFilter);
+  document.querySelector("#page-content").innerHTML=`<section class="panel"><div class="panel-head"><div><h2>Agent payout requests</h2><p class="muted panel-subtitle">USDT on BNB Smart Chain (BEP20) only · Minimum request $20.</p></div><button class="secondary compact" id="refresh-agent-payouts">↻ Refresh</button></div><div class="filter-row">${["all","pending","approved","paid","rejected"].map(f=>`<button class="filter-chip ${currentFilter===f?"selected":""}" data-agent-filter="${f}">${f==="all"?"All":statusName(f)} <span>${f==="all"?agentPayouts.length:agentPayouts.filter(w=>w.status===f).length}</span></button>`).join("")}</div><div class="withdrawal-list">${filtered.map(w=>agentPayoutCard(w)).join("")||'<div class="empty">No agent payout requests in this category.</div>'}</div></section>`;
+  document.querySelector("#refresh-agent-payouts").addEventListener("click",loadAgentPayouts);
+  document.querySelectorAll("[data-agent-filter]").forEach(b=>b.addEventListener("click",()=>{currentFilter=b.dataset.agentFilter;renderAgentPayouts();}));
+  document.querySelectorAll("[data-agent-review]").forEach(b=>b.addEventListener("click",()=>reviewAgentPayout(b.dataset.id,b.dataset.status)));
+}
+function agentPayoutCard(w){
+  const a=w.agent||{},wallet=String(w.payout_details||"").replace(/^USDT BEP20:\\s*/,"");
+  const canReview=w.status==="pending",canPay=w.status==="approved";
+  return `<article class="withdraw-card"><div class="withdraw-head"><div><strong>${esc(a.full_name||"Agent")}</strong><p>${esc(a.email||"")} · ${date(w.created_at)}</p></div><span class="status ${esc(w.status)}">${esc(statusName(w.status))}</span></div><div class="withdraw-summary"><strong>${moneyUsd(w.amount_usd)}</strong><span>USDT · BEP20</span></div><div class="payout-details agent-payout-details"><div class="detail-item"><span>Network</span><strong>BNB Smart Chain (BEP20)</strong></div><div class="detail-item"><span>USDT wallet address</span><strong class="wallet-address">${esc(wallet||"Invalid or missing address")}</strong></div></div>${w.owner_note?`<p class="admin-note">Staff note / payment reference: ${esc(w.owner_note)}</p>`:""}<div class="withdraw-actions">${canReview?`<button class="approve" data-agent-review="${w.id}" data-status="approved">Approve</button><button class="reject" data-agent-review="${w.id}" data-status="rejected">Reject</button>`:""}${canPay?`<button class="approve" data-agent-review="${w.id}" data-status="paid">Mark as paid</button>`:""}${!canReview&&!canPay?'<span class="muted">No further action available</span>':""}</div></article>`;
+}
+async function reviewAgentPayout(id,status){
+  const label=status==="paid"?"mark this agent payout as paid":status==="approved"?"approve this agent payout":"reject this agent payout";
+  if(!confirm(`Are you sure you want to ${label}?`))return;
+  const promptText=status==="paid"?"Enter the USDT transaction hash or payment reference (required):":"Add an optional staff note (leave blank if none):";
+  const note=prompt(promptText);
+  if(note===null)return;
+  if(status==="paid"&&note.trim().length<4){alert("A transaction reference is required before marking this payout as paid.");return;}
+  try{await api("reviewAgentPayout",{payout_id:id,status,owner_note:note.trim()});await loadAgentPayouts();}
+  catch(e){alert(e.message);}
+}
+
 function payoutDetails(w){
   const d=w.payout_details||{};
   const items=w.method==="binance_bep20"
