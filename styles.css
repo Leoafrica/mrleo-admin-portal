@@ -187,3 +187,7 @@ footer{color:#927d60!important}
 .secondary{background:#f4f6fa;color:#34445a;border:1px solid #e1e6ed;cursor:pointer}
 .customer-head{gap:12px}
 @media(max-width:600px){.customer-search{max-width:none}.customer-actions{min-width:230px}}
+
+/* Agent payout review */
+.agent-payout-details{grid-template-columns:1fr}
+.agent-payout-details .wallet-address{font-family:ui-monospace,monospace;letter-spacing:.01em}
