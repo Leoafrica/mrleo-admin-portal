@@ -41,30 +41,109 @@
 }
 
 
-/* MRLEO DIGITAL unified champagne-gold, espresso-brown crystal theme */
-:root{--mr-gold:#c99b45;--mr-gold-light:#f2d99a;--mr-gold-deep:#9b702c;--mr-espresso:#342315;--mr-coffee:#513923;--mr-cream:#fbf7ee;--mr-glass:rgba(255,252,244,.86)}
-body{background:radial-gradient(ellipse at 12% 0%,rgba(224,190,119,.24),transparent 38%),radial-gradient(ellipse at 92% 16%,rgba(145,104,53,.13),transparent 35%),linear-gradient(145deg,#fbf8f0,#f2eadb 58%,#eee3d1)!important;color:var(--mr-espresso)}
-.auth-wrap,.login-wrap{background:radial-gradient(circle at 18% 10%,rgba(226,193,126,.28),transparent 38%),linear-gradient(145deg,#fbf8f0,#eee3d1)!important}
-.auth-card,.login-panel,.panel,.stat,.next-panel,.performance-card,.management-card{background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(250,244,231,.88))!important;border:1px solid rgba(194,151,76,.27)!important;box-shadow:0 14px 38px rgba(78,54,25,.08),inset 0 1px 0 rgba(255,255,255,.9)!important;backdrop-filter:blur(14px)}
-.brand-mark{background:linear-gradient(145deg,#f3dca5,#b98738 58%,#775021)!important;color:#382716!important;box-shadow:0 8px 24px rgba(161,116,45,.22)!important;border:1px solid rgba(255,255,255,.7)}
-.eyebrow,.brand small,.menu-head small{color:#9b7439!important}
-h1,h2,h3,.brand strong,.menu-head strong,.stat strong,.welcome h1,.next-panel h2{color:#3b2a19!important}
-.muted,.stat span,.stat small,.subtle,footer{color:#88765e!important}
-input,textarea,select{background:rgba(255,255,255,.88)!important;border:1px solid rgba(176,136,69,.35)!important;color:#382817!important}
-input:focus,textarea:focus,select:focus{border-color:#c99b45!important;box-shadow:0 0 0 3px rgba(201,155,69,.17)!important}
-button.primary,.primary,.secure-pill{background:linear-gradient(135deg,#f0d99f,#c99b45 55%,#9b702c)!important;color:#342315!important;border:1px solid rgba(255,255,255,.65)!important;box-shadow:0 7px 18px rgba(151,106,39,.17)}
-button.secondary,.secondary{background:rgba(255,255,255,.78)!important;color:#5a4022!important;border:1px solid rgba(190,148,75,.38)!important}
-.topbar{border-color:rgba(164,126,65,.2)!important}
-.sidebar,.agent-menu,.owner-drawer{background:linear-gradient(160deg,#3c2a19,#24190f)!important;border-color:rgba(224,190,119,.22)!important;box-shadow:14px 0 45px rgba(45,29,14,.2)!important}
-.side-brand,.drawer-heading{border-color:rgba(232,204,151,.18)!important}
-.side-brand,.drawer-heading strong,.menu-head strong{color:#f8e8c5!important}
-.nav-item,.owner-drawer nav button,.menu-item{color:#e7d7b9!important}
-.nav-item.active,.nav-item:hover,.owner-drawer nav button.active,.owner-drawer nav button:hover,.menu-item.active,.menu-item:hover{background:linear-gradient(100deg,rgba(208,164,83,.3),rgba(255,255,255,.07))!important;color:#ffe6ae!important;border-color:rgba(221,181,104,.24)!important}
-.menu-icon{background:rgba(222,184,111,.15)!important;color:#f1d69d!important}
-.menu-toggle,.owner-menu-toggle{background:rgba(255,255,255,.78)!important;border-color:rgba(190,148,75,.42)!important}
-.menu-toggle span,.owner-menu-toggle span{background:#5a4022!important}
-.table-wrap th{color:#967542!important}.table-wrap td{color:#5a4933!important}th,td{border-color:rgba(164,126,65,.16)!important}
-.customer-row,.module-list div,.country-control-row,.subadmin-row,.setting-link,.setting-note{background:rgba(255,255,255,.72)!important;border-color:rgba(190,148,75,.25)!important}
-.status,.secure-pill{border-color:rgba(190,148,75,.25)!important}
-.profile-avatar{background:linear-gradient(145deg,#f0d99f,#c99b45)!important;color:#382716!important}
-.brand-icon{background:linear-gradient(145deg,#f0d99f,#c99b45 58%,#805820)!important;color:#382716!important}
+
+/* MRLEO DIGITAL — unified premium gold / espresso crystal system */
+:root{
+  color-scheme:light;
+  --mr-bg:#f5f0e6;--mr-surface:rgba(255,253,248,.88);--mr-surface-strong:#fffdf8;
+  --mr-ink:#302316;--mr-muted:#85745e;--mr-gold:#c59a4b;--mr-gold-light:#f4dfad;
+  --mr-gold-dark:#8c6427;--mr-brown:#49311d;--mr-brown-deep:#2b1d12;
+  --mr-line:rgba(154,112,48,.2);--mr-shadow:0 18px 48px rgba(65,43,20,.09);
+  --mr-radius:20px;
+}
+html{background:var(--mr-bg);color:var(--mr-ink);scroll-behavior:smooth}
+body{
+  color:var(--mr-ink)!important;
+  background:
+    radial-gradient(ellipse at 8% 0%,rgba(232,199,132,.30),transparent 34%),
+    radial-gradient(ellipse at 95% 12%,rgba(142,101,48,.13),transparent 30%),
+    linear-gradient(145deg,#fbf8f1 0%,#f3ecdf 52%,#eee3d1 100%)!important;
+  background-attachment:fixed!important;
+}
+#app,.shell,#dashboard-view{color:var(--mr-ink)}
+h1,h2,h3,h4,strong{color:inherit}
+p,.muted,.subtle,.footnote,.profile-note{color:var(--mr-muted)}
+.eyebrow{color:#987039!important;letter-spacing:1.7px}
+.auth-wrap,.login-wrap{
+  background:radial-gradient(circle at 18% 0%,rgba(229,194,120,.28),transparent 40%),transparent!important;
+}
+.auth-card,.login-panel,.panel,.stat,.next-panel,.performance-card,.management-card,
+.profile-panel,.country-control-row,.customer-row,.setting-link,.setting-note,
+.module-list>div,.subadmin-row,.app-card,.service-card,.number-card,.wallet-card,
+.withdraw-card,.support-card,.dashboard-card,.settings-card,.account-card,
+[class*="glass"],[class*="card"]{
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(250,245,235,.88))!important;
+  border:1px solid var(--mr-line)!important;border-radius:var(--mr-radius)!important;
+  box-shadow:var(--mr-shadow),inset 0 1px 0 rgba(255,255,255,.92)!important;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.auth-card,.login-panel{border-radius:26px!important}
+.brand-mark,.brand-icon,.profile-avatar{
+  background:linear-gradient(145deg,#f8e8bf 0%,#d3a653 52%,#92672d 100%)!important;
+  color:#342416!important;border:1px solid rgba(255,255,255,.78)!important;
+  box-shadow:0 9px 25px rgba(145,101,39,.2)!important;
+}
+.brand strong,.brand-mark+h1,.welcome h1,.topbar h1,.panel h2,.next-panel h2,
+.management-card h3,.profile-panel h2,.stat strong{color:#3a2918!important}
+.brand small,.menu-head small{color:#d7b879!important}
+input,textarea,select{
+  color:#342719!important;background:rgba(255,255,255,.88)!important;
+  border:1px solid rgba(157,116,53,.3)!important;border-radius:12px!important;
+}
+input::placeholder,textarea::placeholder{color:#a69780!important}
+input:focus,textarea:focus,select:focus{
+  outline:none!important;border-color:#c59a4b!important;
+  box-shadow:0 0 0 3px rgba(197,154,75,.17)!important;
+}
+button,.button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button.primary,.primary,.profile-save,.country-toggle.enabled{
+  background:linear-gradient(135deg,#f2dda9 0%,#c99b45 56%,#9b702f 100%)!important;
+  color:#302113!important;border:1px solid rgba(255,255,255,.7)!important;
+  box-shadow:0 8px 20px rgba(145,101,39,.2)!important;
+}
+button.primary:hover,.primary:hover,.profile-save:hover{transform:translateY(-1px);box-shadow:0 12px 25px rgba(145,101,39,.25)!important}
+button.secondary,.secondary,.compact.secondary{
+  background:rgba(255,253,247,.82)!important;color:#5b4021!important;
+  border:1px solid rgba(166,126,62,.32)!important;
+}
+button:disabled{opacity:.58;cursor:not-allowed}
+.topbar{border-color:var(--mr-line)!important}
+.sidebar,.agent-menu,.owner-drawer{
+  color:#f8ecd3!important;
+  background:linear-gradient(165deg,#594027 0%,#382719 58%,#26190f 100%)!important;
+  border-color:rgba(232,199,132,.22)!important;
+  box-shadow:18px 0 48px rgba(48,30,13,.24)!important;
+}
+.side-brand,.drawer-heading,.menu-head{border-color:rgba(241,220,178,.18)!important}
+.side-brand,.drawer-heading strong,.menu-head strong{color:#f9ebcc!important}
+.nav-item,.owner-drawer nav button,.menu-item,.logout,.menu-signout{
+  color:#e9d9bc!important;background:transparent!important;
+}
+.nav-item.active,.nav-item:hover,.owner-drawer nav button.active,
+.owner-drawer nav button:hover,.menu-item.active,.menu-item:hover{
+  color:#ffe8b6!important;
+  background:linear-gradient(100deg,rgba(211,169,91,.32),rgba(255,255,255,.07))!important;
+  border-color:rgba(225,190,120,.24)!important;
+}
+.menu-icon{background:rgba(225,190,120,.16)!important;color:#f2d99f!important}
+.menu-toggle,.owner-menu-toggle{
+  background:rgba(255,252,244,.9)!important;border:1px solid rgba(166,126,62,.35)!important;
+}
+.menu-toggle span,.owner-menu-toggle span{background:#634721!important}
+.secure-pill,.admin-pill{
+  color:#765321!important;background:rgba(239,220,177,.55)!important;
+  border:1px solid rgba(174,133,65,.28)!important;
+}
+table{border-color:var(--mr-line)!important}
+th{color:#98733b!important}td{color:#594832!important}
+th,td{border-color:var(--mr-line)!important}
+.status{border:1px solid rgba(166,126,62,.22)!important}
+.status.paid,.status.success{background:#e7f1e3!important;color:#42643a!important}
+.status.rejected,.status.failed{background:#f7e8e2!important;color:#984a36!important}
+.error,.profile-message.error{color:#a94435!important}
+footer{color:#927d60!important}
+::selection{background:rgba(197,154,75,.28);color:#302316}
+@media(max-width:700px){
+  .panel,.next-panel,.profile-panel,.management-card{border-radius:17px!important}
+  .auth-card,.login-panel{border-radius:22px!important}
+}
