@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827"><meta name="description" content="MRLEO DIGITAL administration portal">
+  <title>MRLEO DIGITAL · Admin Portal</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <main class="auth-wrap">
+      <section class="auth-card">
+        <div class="brand-mark">M</div><p class="eyebrow">MRLEO DIGITAL</p>
+        <h1>Admin Portal</h1><p class="muted">Sign in with the administrator account assigned by the owner.</p>
+        <form id="login-form">
+          <label for="email">Email address</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com" required>
+          <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="primary" type="submit">Sign in <span>→</span></button>
+          <p id="login-error" class="error" role="alert"></p>
+        </form>
+        <p class="footnote">Access is invitation-only. Public registration is disabled.</p>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body></html>
