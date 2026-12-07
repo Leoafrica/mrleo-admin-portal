@@ -147,3 +147,31 @@ footer{color:#927d60!important}
   .panel,.next-panel,.profile-panel,.management-card{border-radius:17px!important}
   .auth-card,.login-panel{border-radius:22px!important}
 }
+
+
+/* Admin operations workspace */
+.role-mini{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:20px;background:rgba(220,185,117,.18);color:#f1d9a6;text-transform:capitalize;font-size:10px}
+.compact{padding:9px 12px!important;font-size:11px!important;width:auto!important;margin:0!important}
+.panel-subtitle{font-size:12px;margin:7px 0 0}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.filter-chip{border:1px solid var(--mr-line);border-radius:30px;background:#fffaf0;color:#6b5534;padding:8px 12px;font-size:11px;cursor:pointer;text-transform:capitalize}
+.filter-chip span{margin-left:5px;color:#a08047}
+.filter-chip.selected{background:#49311d;color:#fff1d2;border-color:#49311d}
+.withdrawal-list{display:grid;gap:13px}
+.withdraw-card{border:1px solid var(--mr-line);border-radius:16px;padding:17px;background:rgba(255,255,255,.68)}
+.withdraw-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.withdraw-head strong{font:700 14px Manrope;color:#3a2918}
+.withdraw-head p{font-size:11px;margin:5px 0;color:#927f65}
+.withdraw-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 0 12px;border-bottom:1px solid var(--mr-line)}
+.withdraw-summary strong{font:800 22px Manrope;color:#4b321b}
+.withdraw-summary span{font-size:11px;color:#8b7659}
+.payout-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:13px 0}
+.detail-item{min-width:0;padding:10px 11px;background:rgba(244,233,211,.5);border:1px solid rgba(154,112,48,.12);border-radius:10px}
+.detail-item span{display:block;font-size:10px;color:#927d60;margin-bottom:5px}
+.detail-item strong{display:block;font-size:12px;color:#4b3925;overflow-wrap:anywhere}
+.admin-note{font-size:11px;color:#8a6840;background:#fbf3e4;padding:9px 11px;border-radius:9px}
+.withdraw-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.withdraw-actions button{border:0;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:700;cursor:pointer}
+.withdraw-actions .approve{background:linear-gradient(135deg,#f2dda9,#c99b45);color:#302113}
+.withdraw-actions .reject{background:#f8e8e2;color:#984a36;border:1px solid #eed1c6}
+@media(max-width:600px){.withdraw-card{padding:13px}.payout-details{grid-template-columns:1fr}.withdraw-summary{align-items:flex-start;flex-direction:column;gap:5px}.withdraw-head{flex-direction:column}.withdraw-head .status{align-self:flex-start}}
