@@ -191,3 +191,6 @@ footer{color:#927d60!important}
 /* Agent payout review */
 .agent-payout-details{grid-template-columns:1fr}
 .agent-payout-details .wallet-address{font-family:ui-monospace,monospace;letter-spacing:.01em}
+
+/* MRLEO DIGITAL premium monogram logo */
+.brand-mark{overflow:hidden}.brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
